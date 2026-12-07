@@ -16,3 +16,12 @@ application-local.*
 # Sistema
 .DS_Store
 Thumbs.db
+.env.*
+*.jks
+*.p12
+*.pfx
+application-*.yml
+application-*.yaml
+application-*.properties
+!application.yml
+!application.properties

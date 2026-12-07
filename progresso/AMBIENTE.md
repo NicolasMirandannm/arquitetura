@@ -13,10 +13,17 @@ Fatos verificados em 16/11/2026 na sessão de configuração do repositório (n�
 
 ## Notebook e PC (local)
 
-- Não levantados. Preencher na primeira sessão: SO, CPU, RAM, Docker, JDK, Maven/Gradle, editor.
-- Sugestão: laboratórios de M6, M10, M11 e M13 no PC local com este mesmo repositório.
+Levantado em 07/12/2026 pelo app desktop do Claude (fatos verificados do aparelho; o restante segue pendente).
+
+- Verificado: PC "nicolas", Windows x64, usuário `nicol`. Pasta do repositório: `C:\Users\nicol\OneDrive\Área de Trabalho\estudos_local\arquitetura` (dentro do OneDrive).
+- Verificado: existem `.m2` (Maven já usado) e a pasta `supplio-spl137` no perfil do usuário.
+- Verificado: o repositório local está em `main`, com `origin` apontando para https://github.com/NicolasMirandannm/arquitetura.
+- Atenção: o shell que o Claude usa aqui é uma VM Linux (4 vCPU, ~3 GB de RAM), não o Windows. Esses números **não** descrevem a máquina; não usar para planejar medições de M10.
+- Atenção: pasta dentro do OneDrive pode gerar conflito de sincronização com o git (arquivos `.git` em sincronização). Avaliar mover o repo para fora do OneDrive.
+- Pendente (preencher com você): CPU, RAM, versão do JDK, Maven/Gradle, Docker Desktop (instalado? WSL2?), editor, e o notebook.
 
 ## Acesso ao repositório
 
 - Repositório: https://github.com/NicolasMirandannm/arquitetura
-- Em 16/11/2026 o push a partir da nuvem foi recusado: o Claude GitHub App não está instalado nesse repositório. Resolver antes da primeira sessão (ver `BACKLOG.md`).
+- Em 16/11/2026 o push a partir da nuvem foi recusado: o Claude GitHub App não está instalado nesse repositório. Só afeta sessões na nuvem.
+- Decisão de 07/12/2026: as sessões passam a ser **locais, neste PC**, na pasta do repositório. O push usa as credenciais git da própria máquina; não depende do GitHub App. Ainda não foi testado um push a partir daqui.

@@ -1,7 +1,10 @@
 # Backlog e pendências
 
 ## Abertas
-- [ ] Instalar o Claude GitHub App no repositório `NicolasMirandannm/arquitetura` (https://github.com/apps/claude/installations/select_target) ou reconectar o GitHub nas configurações de conectores do claude.ai. Sem isso o push a partir da nuvem é recusado.
+- [ ] Testar o primeiro push a partir deste PC (credenciais git locais) e confirmar com `git ls-remote origin main`.
+- [ ] Decidir se o repositório sai do OneDrive (risco de conflito com `.git`).
+- [ ] Normalizar fins de linha: o `git status` mostra todos os arquivos como modificados por CRLF. Adicionar `.gitattributes` com `* text=auto` ou ajustar `core.autocrlf`, e só então commitar.
+- [ ] (Só para sessões na nuvem; não bloqueia as locais) Instalar o Claude GitHub App no repositório `NicolasMirandannm/arquitetura` (https://github.com/apps/claude/installations/select_target) ou reconectar o GitHub nas configurações de conectores do claude.ai. Sem isso o push a partir da nuvem é recusado.
 - [ ] Anexar o repositório ao ambiente em nuvem "Estudo Arquitetura" para as próximas sessões já começarem com o clone.
 - [ ] Testar o ciclo completo em duas máquinas: sessão curta no PC, push confirmado, sessão no notebook lendo o que o PC gravou.
 - [ ] Levantar recursos do notebook e do PC (preencher `AMBIENTE.md`) antes de definir a stack local.

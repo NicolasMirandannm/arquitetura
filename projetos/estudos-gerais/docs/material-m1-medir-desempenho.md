@@ -24,3 +24,14 @@ Uma playlist gratuita em português dedicada a cenários de atributos de qualida
 - Anote, com suas palavras, sem copiar: (a) por que média engana; (b) o que é p95/p99; (c) o que é SLI e SLO; (d) as 5 partes de um cenário de qualidade.
 - Escreva 1 cenário seu para `POST /pedidos` (pode estar errado; é para eu corrigir).
 - Não precisa decorar nada: a segunda rodada usará um cenário novo, com perguntas curtas.
+
+## Vídeos no YouTube (acrescentado em 2026-12-07, a pedido do estudante: aprende melhor com áudio e vídeo)
+Achados por busca; só vi título e descrição, não assisti. Qualidade e profundidade não verificadas. Ordem sugerida:
+
+1. Percentis e média (português): https://www.youtube.com/watch?v=yOV_xAmcs4I ("Percentis explicados: por que P95 e P99 importam mais que a média") e https://www.youtube.com/watch?v=pC6L2hIklDM ("P99, P90 e Métricas de Latência Explicadas").
+2. Percentis (inglês, mais aprofundados): https://www.youtube.com/watch?v=co2LZv0n4U4 ("Latency is a distribution, not a number") e https://www.youtube.com/watch?v=0Ygu9UD0jqs ("Why Averages Lie").
+3. SLI, SLO, SLA (português): https://www.youtube.com/watch?v=3ueRon96070 ("O que é SLI, SLO, e SLA"). Em inglês: https://www.youtube.com/watch?v=Th7mNJgYA6g ("SLO, SLA, SLI Clearly Explained").
+4. Requisitos não funcionais e atributos de qualidade (português): https://www.youtube.com/watch?v=IL3pwOEantI ([APS03]) e https://www.youtube.com/watch?v=QYWRg3JhDeg (desempenho, segurança, usabilidade). Em inglês: https://www.youtube.com/watch?v=V1kuJIgkNms ("Quality Attribute Workshop") e https://www.youtube.com/watch?v=p9Mj0MQqPAM.
+5. Medição correta de latência (inglês, avançado, para depois): https://m.youtube.com/watch?v=m8nq3cbMgY4 (P99 CONF, "How to Measure Latency").
+
+Lacuna da busca: não achei vídeo que una requisito de qualidade com SLO e cenário mensurável. Os vídeos de RNF tendem a ser genéricos (graduação); o de "Quality Attribute Workshop" é o mais próximo de cenário.

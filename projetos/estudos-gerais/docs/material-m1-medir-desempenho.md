@@ -4,7 +4,19 @@ Origem: diagnóstico M0 de 2026-11-16 (ver sessão `2026-11-16-diagnostico-m0.md
 
 **Status das fontes:** achadas por busca em 2026-12-07; só vi títulos e resumos, não abri as páginas. Antes de assistir, confira se o link abre, o idioma e se é gratuito. Nenhuma foi avaliada em qualidade por mim.
 
-## Ordem sugerida (do mais curto ao mais longo)
+## ESSENCIAL (versão curta, pedida pelo estudante em 2026-12-07)
+Só 2 vídeos, depois prática. Não assisti; conferir os primeiros minutos.
+1. https://www.youtube.com/watch?v=yOV_xAmcs4I (percentis x média, português)
+2. https://www.youtube.com/watch?v=3ueRon96070 (SLI, SLO, SLA, português)
+Prática: ver "Exercício 1" abaixo. Todo o resto da página é opcional.
+
+## Exercício 1 (evidência esperada: código no notebook + texto)
+a) Em Java 21, simule 1000 latências: 990 de 50 ms e 10 de 5000 ms. Calcule média, p95, p99 e máximo e diga qual delas aprova "menos de 200 ms".
+b) Escreva um cenário para `POST /pedidos` com as 5 partes: fonte, estímulo, ambiente, resposta, medida (ex.: percentil + valor + carga + período).
+c) Diga de onde vem o seu número (negócio, palpite, comparação) e como você mediria de verdade.
+Entregar: o código (ou colar), os números obtidos e o cenário.
+
+## Ordem sugerida (opcional, material completo) (do mais curto ao mais longo)
 1. Texto: Google SRE Book, cap. 4 "Service Level Objectives" (gratuito, inglês): https://sre.google/sre-book/service-level-objectives
    - Foco: o que é SLI, SLO, SLA; por que percentil e não média; por que escolher poucos indicadores.
 2. Texto: artigo da OneUptime "P50 vs P95 vs P99 Latency Explained": https://oneuptime.com/blog/post/2025-09-15-p50-vs-p95-vs-p99-latency-percentiles/markdown

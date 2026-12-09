@@ -1,6 +1,6 @@
 # Roadmap de arquitetura de software, performance e engenharia com IA
 
-Versão: 3.0 — 16/11/2026
+Versão: 3.1 — 09/12/2026
 
 Este documento define objetivo, método e currículo. Ele é genérico e reutilizável: dados pessoais (nome, experiência, preferências, stack) ficam em `progresso/PERFIL.md`.
 
@@ -152,6 +152,9 @@ Cada módulo lista conceitos obrigatórios, exercício e critério de saída. To
 - Dependency Inversion como base das arquiteturas de M3.
 - Tratamento de erros, contratos, refatoração com testes de caracterização.
 - Testes unitários, integração e contrato; casos de borda; testabilidade; limites de mocks.
+- Testes de integração com dependências reais em container (Testcontainers) × mocks.
+- Padrões de projeto essenciais (Strategy, Factory, Builder, Adapter, Decorator, Observer, Template Method): problema que cada um resolve e quando vira over-engineering.
+- Dívida técnica: identificar, classificar (deliberada × acidental), medir impacto e priorizar.
 - Exercício: código propositalmente acoplado (`PedidoService`) refatorado preservando comportamento.
 - Saída: apontar violações, justificar a refatoração por motivo de mudança e responder “isso reduziu o acoplamento ou só o deslocou?”.
 
@@ -181,6 +184,7 @@ Cada módulo lista conceitos obrigatórios, exercício e critério de saída. To
 - **Quando NÃO usar microservices**: motivos ruins e bons; time de 1 pessoa × vários times.
 - Event-driven architecture: notificação de evento, event-carried state transfer, comandos × eventos.
 - APIs: REST (recursos, verbos, status, paginação, idempotência de métodos), gRPC, GraphQL como alternativa; contratos, versionamento e compatibilidade.
+- API Gateway e Backend for Frontend (BFF): o que centralizam e o risco de virarem gargalo ou acoplamento.
 - Comunicação síncrona × assíncrona; Request/Response; Publish/Subscribe; Message Queue; Event Streaming.
 - Batch × streaming; CDC (Change Data Capture); Webhooks (entrega, assinatura, retries, segurança).
 - Dados entre serviços: Database per Service × Shared Database.
@@ -203,6 +207,7 @@ Relacional:
 - Transactions, ACID, isolation levels, MVCC, locks, deadlocks, concorrência otimista × pessimista.
 - ORM: N+1, fetch, flush, batching, paginação, limites de transação; connection pool (aquisição, execução, retenção, vazamento).
 - Replicação (primário/réplica, atraso), Partitioning e Sharding (chave, hotspots, rebalanceamento).
+- Hashing consistente: distribuir dados e carga com poucos remapeamentos ao adicionar ou remover nós.
 
 NoSQL e busca:
 - Key-Value, Document, Column Family, Graph; seleção por padrão de acesso.
@@ -226,6 +231,7 @@ Estratégias:
 - Backpressure, limites de concorrência e monitoramento de lag.
 - Event-Driven Architecture; contratos e evolução de mensagens (schema, versionamento, eventos gordos × magros).
 - Event Sourcing: estado como sequência de eventos, projeções, snapshots; quando não usar.
+- Processamento de streams (ex.: Kafka Streams): agregações, janelas, estado local; diferença para consumidor simples e para batch.
 - Outbox Pattern, Inbox Pattern, Transactional Messaging.
 - RabbitMQ ≠ Kafka: diferença técnica e **arquitetural** (fila de trabalho × log retido com replay). Aprofundar um de cada vez.
 - Exercício: Pedidos → Pagamentos via broker; provocar duplicação, mensagem venenosa e DLQ.
@@ -250,11 +256,13 @@ Estratégias:
 - JVM: heap, stack, alocação, Garbage Collection e sinais de pressão de memória.
 - Concurrency × Parallelism; race conditions, visibilidade, sincronização, executores, filas limitadas, cancelamento.
 - Threading e Virtual Threads (benefícios e limites; não removem gargalos externos).
+- Programação reativa (ex.: WebFlux) × virtual threads × modelo tradicional: quando cada uma compensa a complexidade.
 - CPU-bound × I/O-bound × memory-bound.
 - Latência, throughput, tail latency (p95/p99), Connection Pool, Database Bottleneck, N+1, caching.
 - Little's Law, Amdahl's Law, noções de Queueing Theory (utilização × tempo de espera), Backpressure.
 - Escalabilidade: vertical × horizontal, Stateless Application, Load Balancing, Replication, Partitioning, Sharding, Autoscaling (e seus limites: o banco não escala junto).
 - Testes de carga: baseline, aquecimento, carga representativa, stress, duração e limites do gerador.
+- Ferramentas de carga (k6, Gatling ou JMeter); ambiente representativo de produção (recursos, dados, dependências) e o que um teste local não prova; critérios de aprovação antes do deploy.
 - Instrumentação mínima (Actuator/Micrometer) para medir; M13 aprofunda.
 - Exercício: reproduzir disputa por recurso limitado, investigar com métricas e dumps, e estimar capacidade com Little's Law.
 - Saída: sair de “coloco mais máquinas” para “identifico o gargalo e prevejo o comportamento sob carga”.
@@ -266,6 +274,7 @@ Estratégias:
 - CI/CD, configuração, secrets, migrações compatíveis, rollback, Infrastructure as Code.
 - Cloud: Regions, Availability Zones, VPC, Firewall/security groups, IAM, Object Storage, Load Balancer gerenciado, Autoscaling, custos.
 - Modelos de execução: VM × Docker × Kubernetes × Serverless.
+- Estratégias de deploy: rolling, blue-green, canary; feature flags para separar deploy de liberação; rollback seguro.
 - Backups, testes de restauração, RPO/RTO, pontos únicos de falha.
 - Segurança operacional: exposição de portas, privilégios, atualizações e proteção da telemetria.
 - Visão em camadas: aplicação → rede → infraestrutura → cloud, e como uma decisão impacta as outras.
@@ -303,10 +312,22 @@ Estratégias:
 - Estudos de caso fora do laboratório (ex.: sistema de pagamentos sem duplicidade, encurtador de URL, feed, reservas, notificações), com estimativa de capacidade.
 - Tabela de trade-offs, um por sessão quando útil: alta carga (cache × escala horizontal × otimização); REST × gRPC × messaging; strong × eventual; vertical × horizontal; síncrono × assíncrono; monólito × modular × microservices; SQL × NoSQL; RabbitMQ × Kafka; cache local × Redis; Saga × 2PC × consistência eventual; VM × Docker × Kubernetes × Serverless.
 - Revisão de arquitetura (ATAM simplificado): pontos de sensibilidade, de trade-off e riscos.
+- O papel do arquiteto: design doc/RFC, apresentar alternativas e trade-offs a quem decide (técnico e negócio), conduzir revisão de design, governança leve e gestão de dívida técnica.
 - Fitness functions e arquitetura evolutiva.
 - Capacidade, custo por operação, riscos, métricas de sucesso e plano de reversão.
 - Exercício: caso de pagamentos assíncrono de alto volume, justificando cada decisão (por que Kafka, por que assíncrono, onde está a transação, como garantir idempotência, o que acontece se o consumidor ou o banco falhar, como controlar retry, quando vai para DLT, como medir, como escalar consumidores, qual consistência é necessária).
 - Saída: defender a decisão diante de questionamento, reconhecer incerteza e dizer que evidência faria reconsiderá-la.
+
+### Java — ferramentas da plataforma a serviço da arquitetura
+Trilha transversal: cada bloco é estudado dentro do módulo indicado, com experimento no laboratório. O objetivo não é decorar a linguagem, e sim saber qual recurso da plataforma resolve qual problema de performance, concorrência, dados ou segurança, e qual é o custo.
+1. Java moderno (M2): records, sealed types, pattern matching, imutabilidade; o que muda no design de modelos e DTOs.
+2. Concorrência (M10): `java.util.concurrent` (executors, filas limitadas, `CompletableFuture`, atômicos, `ConcurrentHashMap`, locks), virtual threads (Java 21) e pinning, structured concurrency e scoped values; quando paralelizar piora.
+3. JVM e diagnóstico (M10): heap e GC (G1 × ZGC), tuning mínimo de memória em container, Java Flight Recorder e JDK Mission Control, async-profiler, thread dump e heap dump.
+4. Medição (M10): microbenchmark com JMH e seus erros comuns; diferença entre microbenchmark e teste de carga.
+5. Dados em Java (M7): JDBC e JPA/Hibernate sob concorrência; lock otimista (`@Version`) e pessimista, retry após conflito; geração de IDs (identity × sequence com pooling × UUID v7) e efeito no batch insert; inserção em lote; HikariCP (dimensionamento e vazamento); armadilhas de `@Transactional` (proxy, propagação, transação longa).
+6. Resiliência e mensageria em Java (M8, M9): consumidores Kafka em Spring (commit de offset, concorrência por partição, retry e DLT), Resilience4j.
+7. Segurança em Java (M12): Spring Security, validação de entrada, desserialização insegura, gestão de dependências vulneráveis.
+8. Inicialização e footprint (M11): GraalVM native image e CRaC; quando o ganho compensa as restrições.
 
 ### IA — Engenharia de software com agentes
 Estudar em blocos sequenciais, sem misturar todos na mesma aula:
@@ -320,6 +341,7 @@ Estudar em blocos sequenciais, sem misturar todos na mesma aula:
 8. Paralelismo somente quando houver tarefas independentes e benefício mensurável; considerar conflitos e custo.
 9. Avaliação comparativa com tarefas representativas; registrar resultado, erros e esforço humano.
 10. Fluxo completo em funcionalidade pequena, mantendo especificação e implementação alinhadas.
+11. Arquitetura de sistemas que usam LLMs: RAG, embeddings e busca vetorial, latência e custo de inferência, cache de respostas, avaliação de qualidade, guardrails, dados sensíveis e dependência de fornecedor.
 
 Saída: especificar, delegar, revisar e comprovar uma entrega. Não aceitar “testado” sem execução ou evidência. Não enviar segredos ao agente. Verificar documentação oficial atual ao discutir capacidades, preços, licenças ou configuração de ferramentas.
 

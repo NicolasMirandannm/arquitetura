@@ -19,8 +19,8 @@ As linhas de S000 vêm do diário original (24/10/2026); as demais foram criadas
 | NoSQL/Elasticsearch/Kibana | M7 | Interesse em busca, índices e decisões de armazenamento. | Não avaliado | Avaliação do módulo. |
 | Segurança | M12 | Solicitou reconhecer riscos e orientar IA. | Não avaliado | Revisão de fluxo de autorização. |
 | Engenharia com IA | IA | Solicitou spec-driven, agentes, eficiência e limites. | Não avaliado | Especificar e revisar uma tarefa pequena. |
-| Fundamentos de arquitetura (requisitos, quality attributes, constraints, trade-offs, ADR) | M1 | Nenhuma. | Não avaliado | Escrever cenário mensurável e um ADR no M0/M1. |
-| Princípios de design (SOLID, coesão/acoplamento, SoC, information hiding) | M2 | Nenhuma. | Não avaliado | Apontar violações em código acoplado. |
+| Fundamentos de arquitetura (requisitos, quality attributes, constraints, trade-offs, ADR) | M1 | Diagnóstico 2026-12-09: separa funcional/não funcional sem medida; requisito mensurável incompleto; não sabe o que é ADR; trade-off de disponibilidade só por custo. | Não demonstrado (ponto de partida: M1 completo) | Escrever cenário de qualidade e um ADR no M1. |
+| Princípios de design (SOLID, coesão/acoplamento, SoC, information hiding) | M2 | Diagnóstico 2026-12-09: confunde coesão com acoplamento e DIP com injeção de dependência; intuição de separar responsabilidades. | Não demonstrado (ponto de partida: M2 completo) | Apontar violações em código acoplado. |
 | Arquitetura de código (camadas, hexagonal, clean, onion, vertical slice, modularização) | M3 | Nenhuma. | Não avaliado | Explicar o que a hexagonal protege e quando é exagero. |
 | DDD tático e estratégico | M4 | Nenhuma. | Não avaliado | Diferenciar entidade, objeto de valor e agregado num caso. |
 | Estilos e design de sistemas (monólito, modular, microservices, SOA, serverless, EDA, APIs, batch, CDC, webhooks) | M5 | Nenhuma. | Não avaliado | Justificar quando não usar microservices. |

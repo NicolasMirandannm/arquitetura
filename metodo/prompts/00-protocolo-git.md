@@ -41,6 +41,17 @@ git push origin HEAD:main
 - **Confirmação obrigatória.** Depois do push, mostrar ao estudante: o hash curto (`git rev-parse --short HEAD`), o resultado do push, os arquivos alterados e a prova de que o remoto está igual: `git ls-remote origin main` deve mostrar o mesmo hash que `git rev-parse HEAD`.
 - **Se o push falhar** (permissão, rede, conflito não resolvido): dizer claramente que o registro **não foi salvo**, mostrar o erro, não afirmar que a sessão foi registrada e entregar o conteúdo dos arquivos alterados para o estudante salvar à mão.
 
+## Sessão local pelo chat (pasta conectada, sem git)
+
+Quando o chat acessa a pasta do repositório no computador do estudante, mas não consegue rodar git contra o remoto (rede bloqueada, sem credenciais):
+
+- A pasta local é a fonte de estado. Ler e gravar os arquivos direto nela.
+- Não rodar `fetch`, `pull`, `commit` nem `push`. Não pedir confirmação de push nem marcar a sessão como "registro pendente" por falta dele.
+- Checkpoint = gravar o arquivo da sessão e os de `progresso/` ao fechar cada tema ou exercício, e antes de pausas.
+- No início, se `git status` mostrar alterações que o tutor não fez, avisar o estudante (podem ser de outra máquina ou edição manual), mas seguir.
+- Versionar e enviar ao GitHub fica a critério do estudante, fora da sessão.
+- Uma máquina por vez continua valendo: se o estudante estudar em outra máquina, ele precisa sincronizar antes.
+
 ## Sessão sem acesso ao repositório (chat comum, voz)
 
 Não há como ler nem gravar. O estudante cola o conteúdo de `progresso/RESUMO.md` e da última sessão. No fim, o tutor entrega o texto completo dos arquivos que mudariam, indicando o caminho de cada um, para o estudante salvar e fazer o commit depois. Marcar a sessão como `registro pendente`.

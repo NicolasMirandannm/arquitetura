@@ -15,7 +15,7 @@ Fatos verificados em 16/11/2026 na sessão de configuração do repositório (n�
 
 Levantado em 07/12/2026 pelo app desktop do Claude (fatos verificados do aparelho; o restante segue pendente).
 
-- Verificado: PC "nicolas", Windows x64, usuário `nicol`. Pasta do repositório: `C:\Users\nicol\OneDrive\Área de Trabalho\estudos_local\arquitetura` (dentro do OneDrive).
+- Verificado: PC "nicolas", Windows x64, usuário `nicol`. Pasta do repositório: `C:\Users\nicol\OneDrive\Área de Trabalho\estudos_local\arquitetura` (dentro do OneDrive). Em 09/12/2026 as sessões usam `C:\estudo\arquitetura`, fora do OneDrive.
 - Verificado: existem `.m2` (Maven já usado) e a pasta `supplio-spl137` no perfil do usuário.
 - Verificado: o repositório local está em `main`, com `origin` apontando para https://github.com/NicolasMirandannm/arquitetura.
 - Atenção: o shell que o Claude usa aqui é uma VM Linux (4 vCPU, ~3 GB de RAM), não o Windows. Esses números **não** descrevem a máquina; não usar para planejar medições de M10.
@@ -26,4 +26,5 @@ Levantado em 07/12/2026 pelo app desktop do Claude (fatos verificados do aparelh
 
 - Repositório: https://github.com/NicolasMirandannm/arquitetura
 - Em 16/11/2026 o push a partir da nuvem foi recusado: o Claude GitHub App não está instalado nesse repositório. Só afeta sessões na nuvem.
-- Decisão de 07/12/2026: as sessões passam a ser **locais, neste PC**, na pasta do repositório. O push usa as credenciais git da própria máquina; não depende do GitHub App. Ainda não foi testado um push a partir daqui.
+- Decisão de 07/12/2026: as sessões passam a ser **locais, neste PC**, na pasta do repositório.
+- Atualização de 09/12/2026: as sessões são feitas pelo chat do Claude (muitas vezes por voz), com a pasta `C:\estudo\arquitetura` conectada. O chat lê e grava os arquivos, mas **não tem acesso ao GitHub**: o `git fetch` foi bloqueado pelo proxy (HTTP 403), e commit local também é inviável porque o chat não pode apagar os arquivos de lock do git. Decisão do estudante: a pasta local é a fonte de estado; git e push ficam com ele, quando quiser.

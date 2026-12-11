@@ -1,5 +1,8 @@
 # Changelog do método
 
+## v3.2 — 2026-12-11
+- Novo módulo M15, "Fitness functions e arquitetura evolutiva", no fim da sequência (depois do M14), com pré-requisitos M3, M10 e M13: tipos de fitness function, implementação manual, ferramentas (ArchUnit, Spring Modulith, JPMS, Maven Enforcer, OWASP Dependency-Check, SonarQube, PIT, testes de contrato, JMH, Gatling/k6, SLO) e governança. Numeração dos módulos anteriores inalterada.
+
 ## v3.1 — 2026-12-09
 - Revisão de cobertura: todos os conceitos da lista já constavam nos módulos (verificação termo a termo).
 - Acréscimos fora da lista, por relevância para arquitetos: padrões de projeto, Testcontainers e dívida técnica (M2); API Gateway e BFF (M5); hashing consistente (M7); processamento de streams (M8); programação reativa × virtual threads, ferramentas e ambiente de teste de carga (M10); estratégias de deploy e feature flags (M11); papel do arquiteto: design doc/RFC, comunicação de trade-offs e governança (M14); arquitetura de sistemas com LLMs (trilha IA).

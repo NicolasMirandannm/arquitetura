@@ -1,11 +1,11 @@
 # Sessão 2026-12-09, M2 — teste prático de design de código
 
-- Status: em andamento (teste concluído e veredito registrado às 15h33; encerramento e tempo estudado pendentes)
+- Status: concluída (encerrada pelo estudante às 15h40; tempo estudado não informado, ~1h13 pelo horário, 14h27–15h40)
 - Projeto: estudos-gerais
 - Data e fuso: 2026-12-09, America/Cuiaba (início 14h27)
 - Versão do método: v3.1
 - Modalidade: voz. Ambiente: local (PC).
-- Tempo estudado (perguntado no encerramento):
+- Tempo estudado: ~1h13 estimado pelo horário (14h27–15h40); o estudante pode corrigir.
 - Módulo e tópico: M2, Princípios e design de código, substituído por teste prático de entrada
 - Objetivo único: verificar com código se o estudante identifica e corrige problemas de design (acoplamento, coesão, responsabilidades, direção de dependência, DI × DIP); se sim, M2 pulado com evidência e segue para o M3.
 - Ponto de partida: M1 explicado, nada demonstrado. Revisões R04 e R05 abrem a sessão.
@@ -76,4 +76,4 @@ Formato: teste prático de revisão de código, não as 5 perguntas por conceito
 - Decisão: avançar para o M3 (modularização).
 - Lacunas anotadas para módulos futuros: R08 (pool/transação com HTTP, M7/M10), R09 (concorrência de estoque, M7/M10), R10 (escrita dupla/outbox e idempotência, M9).
 - Tempo estudado: a perguntar no encerramento.
-- Commit e push: a cargo do estudante (o `git fetch` foi bloqueado pelo proxy nesta sessão). Registro pendente até o push.
+- Registro: gravado na pasta local (modo local pelo chat, sem git; decisão do estudante às 15h40). Versionar fica com o estudante.

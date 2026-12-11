@@ -3,7 +3,7 @@
 Currículo, prompts e modelos para estudar arquitetura de software com repertório de decisões (problema, alternativas, trade-offs, quando usar e quando não usar). Este diretório é independente de quem estuda: dados pessoais não ficam aqui.
 
 ## O que há aqui
-- `ROADMAP.md`: objetivo, postura do tutor (crítica e sincera), método das 5 perguntas, estados de competência e módulos M0–M14.
+- `ROADMAP.md`: objetivo, postura do tutor (crítica e sincera), método das 5 perguntas, estados de competência e módulos M0–M15.
 - `CONCEITOS.md`: lista de conceitos-alvo; o roadmap tem um mapa de cobertura (seção 7).
 - `prompts/`: um arquivo por situação; `00-protocolo-git.md` vale para todas.
 - `modelos/`: sessão, resumo, matriz, perfil, projeto, ADR e experimento.

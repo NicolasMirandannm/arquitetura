@@ -345,6 +345,21 @@ Estudar em blocos sequenciais, sem misturar todos na mesma aula:
 
 Saída: especificar, delegar, revisar e comprovar uma entrega. Não aceitar “testado” sem execução ou evidência. Não enviar segredos ao agente. Verificar documentação oficial atual ao discutir capacidades, preços, licenças ou configuração de ferramentas.
 
+### M15 — Fitness functions e arquitetura evolutiva
+Pré-requisitos: M3 (primeiras regras estruturais), M10 (teste de carga) e M13 (SLO). Fica no fim por decisão do estudante: aprofundamento prático das verificações que protegem as decisões dos módulos anteriores.
+- Arquitetura evolutiva: mudança incremental, último momento responsável, proteger características e deixar o resto mudar; relação ADR × fitness function (a decisão e a verificação que a mantém).
+- Tipos: atômica × holística, disparada × contínua, estática × dinâmica, automatizada × manual; onde cada uma roda (commit, PR, nightly, produção) e quanto custa no tempo do pipeline.
+- Fazer à mão primeiro: dependências pelo bytecode (jdeps), grafo de módulos e detecção de ciclos, para entender o que as ferramentas automatizam.
+- Estrutura: ArchUnit (camadas, ciclos, nomes, anotações, `freeze` para código legado); Spring Modulith (`verify`, documentação dos módulos); JPMS/module-info como garantia de compilação e seu custo com Spring/Hibernate.
+- Dependências e segurança: Maven Enforcer (versões proibidas, convergência), OWASP Dependency-Check/Dependabot, licenças.
+- Qualidade: quality gate do SonarQube (complexidade, duplicação, cobertura), JaCoCo e teste de mutação (PIT) para saber se os testes testam de verdade.
+- Compatibilidade: testes de contrato (Pact, Spring Cloud Contract) como fitness function de API.
+- Performance: JMH para microbenchmark; Gatling/k6 no pipeline com limites de p95/p99 e comparação com baseline; ruído e testes instáveis.
+- Produção: SLO e error budget como fitness function contínua (Micrometer/Prometheus); chaos engineering como verificação de resiliência.
+- Governança: poucas regras ligadas a decisões reais; regra que falha por qualquer coisa leva o time a desligá-la; quando relaxar ou remover uma regra.
+- Exercício: no laboratório, trocar o teste manual por ArchUnit e Spring Modulith, adicionar um gate de dependência vulnerável, um teste de carga com limite no pipeline e um alerta de SLO, cada um apontando para o ADR que protege.
+- Saída: para uma decisão arquitetural, propor a fitness function, onde roda, o limite, o custo de manutenção e o critério para removê-la.
+
 ## 7. Mapa de cobertura dos conceitos-alvo
 
 Cada bloco de metodo/CONCEITOS.md tem um módulo responsável. Conceitos que aparecem em mais de um módulo são introduzidos no primeiro e aprofundados no segundo.
@@ -353,7 +368,7 @@ Cada bloco de metodo/CONCEITOS.md tem um módulo responsável. Conceitos que apa
 | --- | --- | --- |
 | 1. Fundamentos de arquitetura | M1, M2 | Todos (ADR em cada decisão) |
 | 2. Design de sistemas | M5 | M8, M9, M14 |
-| 3. Arquitetura de código | M3, M4 | M5 |
+| 3. Arquitetura de código | M3, M4 | M5, M15 |
 | 4. Dados e persistência | M7 | M9, M10 |
 | 5. Sistemas distribuídos | M9 | M8, M14 |
 | 6. Mensageria e eventos | M8 | M9 |
